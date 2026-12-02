@@ -5,6 +5,7 @@ import { STUDENT_REPOSITORY } from './domain/repositories/student-repository.tok
 import type { StudentRepository } from './domain/repositories/student.repository';
 import { InMemoryStudentRepository } from './infrastructure/persistence/in-memory-student.repository';
 import { StudentController } from './presentation/controllers/student.controller';
+import { GetAllStudentsUseCase } from './application/use-cases/get-all-students.use-case';
 
 @Module({
   controllers: [StudentController],
@@ -19,7 +20,14 @@ import { StudentController } from './presentation/controllers/student.controller
         new CreateStudentUseCase(studentRepository),
       inject: [STUDENT_REPOSITORY],
     },
+    {
+      provide: GetAllStudentsUseCase,
+      useFactory: (studentRepository: StudentRepository) =>
+        new GetAllStudentsUseCase(studentRepository),
+      inject: [STUDENT_REPOSITORY],
+    },
   ],
-  exports: [CreateStudentUseCase],
+  exports: [CreateStudentUseCase, GetAllStudentsUseCase],
 })
 export class StudentModule {}
+
