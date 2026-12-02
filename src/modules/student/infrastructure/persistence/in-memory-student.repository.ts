@@ -1,0 +1,23 @@
+import { Injectable } from '@nestjs/common';
+
+import { Student } from '../../domain/entities/student.entity';
+import { StudentRepository } from '../../domain/repositories/student.repository';
+
+@Injectable()
+export class InMemoryStudentRepository implements StudentRepository {
+  private readonly students = new Map<string, Student>();
+
+  async save(student: Student): Promise<Student> {
+    this.students.set(student.id, student);
+
+    return student;
+  }
+
+  async findById(id: string): Promise<Student | null> {
+    return this.students.get(id) ?? null;
+  }
+
+  async findAll(): Promise<Student[]> {
+    return Array.from(this.students.values());
+  }
+}

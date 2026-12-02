@@ -3,6 +3,7 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
+import { StudentModule } from './modules/student/student.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -21,11 +22,15 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       isGlobal: true,
       envFilePath: '.env',
     }),
+    StudentModule
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule { }
+
+
+
 
 
 
