@@ -5,5 +5,7 @@ export interface StudentRepository{
 
     findById(id: string): Promise<Student | null>;
 
-    findAll(): Promise<Student[]>
+    findAll(): Promise<Student[]>;
+
+    update(student: Student): Promise<Student | null>;
 }
