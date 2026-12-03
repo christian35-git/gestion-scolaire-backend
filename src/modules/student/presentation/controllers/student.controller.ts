@@ -1,9 +1,12 @@
-import { Body, Controller, Get, Inject, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Param, Post, Put } from '@nestjs/common';
 
 import { CreateStudentUseCase } from '../../application/use-cases/create-student.use-case';
 import { GetAllStudentsUseCase } from '../../application/use-cases/get-all-students.use-case';
-import { CreateStudentDto } from '../dto/create-student.dto';
 import { GetStudentByIdUseCase } from '../../application/use-cases/get-student-by-id.use-case';
+import { UpdateStudentUseCase } from '../../application/use-cases/update-student.use-case';
+
+import { CreateStudentDto } from '../dto/create-student.dto';
+import { UpdateStudentDto } from '../dto/update-student.dto';
 
 @Controller('students')
 export class StudentController {
@@ -16,6 +19,9 @@ export class StudentController {
 
     @Inject(GetStudentByIdUseCase)
     private readonly getStudentByIdUseCase: GetStudentByIdUseCase,
+
+    @Inject(UpdateStudentUseCase)
+    private readonly updateStudentUseCase: UpdateStudentUseCase,
   ) {}
 
   @Post()
@@ -31,6 +37,19 @@ export class StudentController {
   @Get(':id')
   async findOne(@Param('id') id: string) {
     return this.getStudentByIdUseCase.execute(id);
+  }
+
+  @Put(':id')
+  async update(
+    @Param('id') id: string,
+    @Body() dto: UpdateStudentDto,
+  ) {
+    return this.updateStudentUseCase.execute({
+      id,
+      firstName: dto.firstName,
+      lastName: dto.lastName,
+      email: dto.email,
+    });
   }
 }
 
