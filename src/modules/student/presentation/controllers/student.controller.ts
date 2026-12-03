@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Inject, Post } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Param, Post } from '@nestjs/common';
 
 import { CreateStudentUseCase } from '../../application/use-cases/create-student.use-case';
 import { GetAllStudentsUseCase } from '../../application/use-cases/get-all-students.use-case';
 import { CreateStudentDto } from '../dto/create-student.dto';
+import { GetStudentByIdUseCase } from '../../application/use-cases/get-student-by-id.use-case';
 
 @Controller('students')
 export class StudentController {
@@ -12,6 +13,9 @@ export class StudentController {
 
     @Inject(GetAllStudentsUseCase)
     private readonly getAllStudentsUseCase: GetAllStudentsUseCase,
+
+    @Inject(GetStudentByIdUseCase)
+    private readonly getStudentByIdUseCase: GetStudentByIdUseCase,
   ) {}
 
   @Post()
@@ -22,6 +26,11 @@ export class StudentController {
   @Get()
   async findAll() {
     return this.getAllStudentsUseCase.execute();
+  }
+
+  @Get(':id')
+  async findOne(@Param('id') id: string) {
+    return this.getStudentByIdUseCase.execute(id);
   }
 }
 

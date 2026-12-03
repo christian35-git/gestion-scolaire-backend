@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
 
 import { CreateStudentUseCase } from './application/use-cases/create-student.use-case';
+import { GetAllStudentsUseCase } from './application/use-cases/get-all-students.use-case';
+import { GetStudentByIdUseCase } from './application/use-cases/get-student-by-id.use-case';
 import { STUDENT_REPOSITORY } from './domain/repositories/student-repository.token';
 import type { StudentRepository } from './domain/repositories/student.repository';
 import { InMemoryStudentRepository } from './infrastructure/persistence/in-memory-student.repository';
 import { StudentController } from './presentation/controllers/student.controller';
-import { GetAllStudentsUseCase } from './application/use-cases/get-all-students.use-case';
 
 @Module({
   controllers: [StudentController],
@@ -26,8 +27,18 @@ import { GetAllStudentsUseCase } from './application/use-cases/get-all-students.
         new GetAllStudentsUseCase(studentRepository),
       inject: [STUDENT_REPOSITORY],
     },
+    {
+      provide: GetStudentByIdUseCase,
+      useFactory: (studentRepository: StudentRepository) =>
+        new GetStudentByIdUseCase(studentRepository),
+      inject: [STUDENT_REPOSITORY],
+    },
   ],
-  exports: [CreateStudentUseCase, GetAllStudentsUseCase],
+  exports: [
+    CreateStudentUseCase,
+    GetAllStudentsUseCase,
+    GetStudentByIdUseCase,
+  ],
 })
 export class StudentModule {}
 
