@@ -1,9 +1,20 @@
-import { Body, Controller, Get, Inject, Param, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Inject,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
 
 import { CreateStudentUseCase } from '../../application/use-cases/create-student.use-case';
 import { GetAllStudentsUseCase } from '../../application/use-cases/get-all-students.use-case';
 import { GetStudentByIdUseCase } from '../../application/use-cases/get-student-by-id.use-case';
 import { UpdateStudentUseCase } from '../../application/use-cases/update-student.use-case';
+import { DeleteStudentUseCase } from '../../application/use-cases/delete-student.use-case';
 
 import { CreateStudentDto } from '../dto/create-student.dto';
 import { UpdateStudentDto } from '../dto/update-student.dto';
@@ -22,6 +33,9 @@ export class StudentController {
 
     @Inject(UpdateStudentUseCase)
     private readonly updateStudentUseCase: UpdateStudentUseCase,
+
+    @Inject(DeleteStudentUseCase)
+    private readonly deleteStudentUseCase: DeleteStudentUseCase,
   ) {}
 
   @Post()
@@ -50,6 +64,12 @@ export class StudentController {
       lastName: dto.lastName,
       email: dto.email,
     });
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  async remove(@Param('id') id: string): Promise<void> {
+    return this.deleteStudentUseCase.execute(id);
   }
 }
 

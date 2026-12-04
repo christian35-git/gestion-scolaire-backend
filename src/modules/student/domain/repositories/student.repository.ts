@@ -8,4 +8,6 @@ export interface StudentRepository{
     findAll(): Promise<Student[]>;
 
     update(student: Student): Promise<Student | null>;
+
+    deleteById(id: string): Promise<boolean>;
 }

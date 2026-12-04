@@ -25,9 +25,11 @@ export class InMemoryStudentRepository implements StudentRepository {
     if (!this.students.has(student.id)) {
       return null;
     }
-
     this.students.set(student.id, student);
-
     return student;
+  }
+
+  async deleteById(id: string): Promise<boolean> {
+    return this.students.delete(id);
   }
 }

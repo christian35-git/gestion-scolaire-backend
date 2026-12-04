@@ -16,6 +16,7 @@ describe('UpdateStudentUseCase', () => {
             findById: jest.fn(),
             findAll: jest.fn(),
             update: jest.fn(),
+            deleteById: jest.fn(),
         };
 
         useCase = new UpdateStudentUseCase(studentRepository);
