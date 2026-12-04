@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { NotFoundException } from '@nestjs/common';
 
-import { Student } from '../../domain/entities/student.entity';
-import type { StudentRepository } from '../../domain/repositories/student.repository';
+import { Student } from '../../domain/entities/student.entity.js';
+import type { StudentRepository } from '../../domain/repositories/student.repository.js';
 
-import { UpdateStudentUseCase } from './update-student.use-case';
+import { UpdateStudentUseCase } from './update-student.use-case.js';
 
 describe('UpdateStudentUseCase', () => {
     let useCase: UpdateStudentUseCase;

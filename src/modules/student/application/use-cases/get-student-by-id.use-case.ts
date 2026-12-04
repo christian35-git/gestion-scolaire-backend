@@ -1,7 +1,7 @@
 import { NotFoundException } from '@nestjs/common';
 
-import { Student } from '../../domain/entities/student.entity';
-import type { StudentRepository } from '../../domain/repositories/student.repository';
+import { Student } from '../../domain/entities/student.entity.js';
+import type { StudentRepository } from '../../domain/repositories/student.repository.js';
 
 export class GetStudentByIdUseCase {
   constructor(

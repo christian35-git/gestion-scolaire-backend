@@ -1,4 +1,4 @@
-import { Student } from "../entities/student.entity";
+import { Student } from "../entities/student.entity.js";
 
 export interface StudentRepository{
     save(student: Student): Promise<Student>;

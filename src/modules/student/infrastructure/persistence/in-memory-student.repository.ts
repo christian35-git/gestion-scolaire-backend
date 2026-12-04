@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
-import { Student } from '../../domain/entities/student.entity';
-import { StudentRepository } from '../../domain/repositories/student.repository';
+import { Student } from '../../domain/entities/student.entity.js';
+import { StudentRepository } from '../../domain/repositories/student.repository.js';
 
 @Injectable()
 export class InMemoryStudentRepository implements StudentRepository {

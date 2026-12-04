@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
 import { ConfigModule } from '@nestjs/config';
-import { StudentModule } from './modules/student/student.module';
+import { StudentModule } from './modules/student/student.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 

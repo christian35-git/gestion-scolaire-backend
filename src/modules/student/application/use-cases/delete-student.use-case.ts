@@ -1,6 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 
-import type { StudentRepository } from '../../domain/repositories/student.repository';
+import type { StudentRepository } from '../../domain/repositories/student.repository.js';
 
 export class DeleteStudentUseCase {
   constructor(
