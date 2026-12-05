@@ -30,6 +30,7 @@ export class UpdateStudentUseCase {
       input.lastName,
       input.email,
       existingStudent.createdAt,
+      existingStudent.classId,
     );
 
     const student = await this.studentRepository.update(updatedStudent);

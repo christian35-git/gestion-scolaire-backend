@@ -19,6 +19,11 @@ import { DeleteStudentUseCase } from '../../application/use-cases/delete-student
 import { CreateStudentDto } from '../dto/create-student.dto.js';
 import { UpdateStudentDto } from '../dto/update-student.dto.js';
 
+import { AssignStudentToClassUseCase } from '../../application/use-cases/assign-student-to-class.use-case.js';
+import { AssignStudentToClassDto } from '../dto/assign-student-to-class.dto.js';
+
+import { UnassignStudentFromClassUseCase } from '../../application/use-cases/unassign-student-from-class.use-case.js';
+
 @Controller('students')
 export class StudentController {
   constructor(
@@ -36,7 +41,13 @@ export class StudentController {
 
     @Inject(DeleteStudentUseCase)
     private readonly deleteStudentUseCase: DeleteStudentUseCase,
-  ) {}
+
+    @Inject(AssignStudentToClassUseCase)
+    private readonly assignStudentToClassUseCase: AssignStudentToClassUseCase,
+
+    @Inject(UnassignStudentFromClassUseCase)
+    private readonly unassignStudentFromClassUseCase: UnassignStudentFromClassUseCase,
+  ) { }
 
   @Post()
   async create(@Body() dto: CreateStudentDto) {
@@ -64,6 +75,24 @@ export class StudentController {
       lastName: dto.lastName,
       email: dto.email,
     });
+  }
+
+  @Put(':id/class')
+  async assignToClass(
+    @Param('id') id: string,
+    @Body() dto: AssignStudentToClassDto,
+  ) {
+    return this.assignStudentToClassUseCase.execute({
+      studentId: id,
+      classId: dto.classId,
+    });
+  }
+
+  @Delete(':id/class')
+  async unassignFromClass(
+    @Param('id') id: string,
+  ) {
+    return this.unassignStudentFromClassUseCase.execute(id);
   }
 
   @Delete(':id')

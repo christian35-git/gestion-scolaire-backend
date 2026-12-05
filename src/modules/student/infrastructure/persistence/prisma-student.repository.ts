@@ -16,6 +16,7 @@ export class PrismaStudentRepository implements StudentRepository {
       student.lastName,
       student.email,
       student.createdAt,
+      student.classId,
     );
   }
 
@@ -27,6 +28,7 @@ export class PrismaStudentRepository implements StudentRepository {
         lastName: student.lastName,
         email: student.email,
         createdAt: student.createdAt,
+        classId: student.classId,
       },
     });
 
@@ -47,6 +49,14 @@ export class PrismaStudentRepository implements StudentRepository {
     return students.map((student) => this.toDomain(student));
   }
 
+  async findByClassId(classId: string): Promise<Student[]> {
+    const students = await this.prisma.student.findMany({
+      where: { classId },
+    });
+
+    return students.map((student) => this.toDomain(student));
+  }
+
   async update(student: Student): Promise<Student | null> {
     const result = await this.prisma.student.updateMany({
       where: { id: student.id },
@@ -54,6 +64,7 @@ export class PrismaStudentRepository implements StudentRepository {
         firstName: student.firstName,
         lastName: student.lastName,
         email: student.email,
+        classId: student.classId,
       },
     });
 

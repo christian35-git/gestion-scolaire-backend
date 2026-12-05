@@ -15,6 +15,7 @@ describe('UpdateStudentUseCase', () => {
             save: jest.fn(),
             findById: jest.fn(),
             findAll: jest.fn(),
+            findByClassId: jest.fn<() => Promise<Student[]>>().mockResolvedValue([]),
             update: jest.fn(),
             deleteById: jest.fn(),
         };
@@ -31,6 +32,7 @@ describe('UpdateStudentUseCase', () => {
             'Rakoto',
             'jean@example.com',
             createdAt,
+            'class-123',
         );
 
         studentRepository.findById.mockResolvedValue(existingStudent);
@@ -49,6 +51,7 @@ describe('UpdateStudentUseCase', () => {
         expect(result.email).toBe('christian@example.com');
         expect(result.id).toBe('student-123');
         expect(result.createdAt).toBe(createdAt);
+        expect(result.classId).toBe('class-123');
 
         expect(studentRepository.findById.mock.calls).toEqual([
             ['student-123'],
