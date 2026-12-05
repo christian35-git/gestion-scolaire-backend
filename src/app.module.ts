@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { ConfigModule } from '@nestjs/config';
 import { StudentModule } from './modules/student/student.module.js';
 import { PrismaModule } from './shared/infrastructure/prisma/prisma.module.js';
+import { ClassModule } from './modules/class/class.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -25,6 +26,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     PrismaModule,
     StudentModule,
+    ClassModule,
   ],
   controllers: [AppController],
   providers: [AppService],
