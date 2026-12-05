@@ -8,7 +8,7 @@ import { DeleteStudentUseCase } from './application/use-cases/delete-student.use
 
 import { STUDENT_REPOSITORY } from './domain/repositories/student-repository.token.js';
 import type { StudentRepository } from './domain/repositories/student.repository.js';
-import { InMemoryStudentRepository } from './infrastructure/persistence/in-memory-student.repository.js';
+import { PrismaStudentRepository } from './infrastructure/persistence/prisma-student.repository.js';
 import { StudentController } from './presentation/controllers/student.controller.js';
 
 
@@ -17,7 +17,7 @@ import { StudentController } from './presentation/controllers/student.controller
   providers: [
     {
       provide: STUDENT_REPOSITORY,
-      useClass: InMemoryStudentRepository,
+      useClass: PrismaStudentRepository,
     },
     {
       provide: CreateStudentUseCase,
