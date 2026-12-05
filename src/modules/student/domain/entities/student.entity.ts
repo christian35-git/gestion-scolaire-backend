@@ -5,5 +5,6 @@ export class Student {
     public readonly lastName: string,
     public readonly email: string,
     public readonly createdAt: Date,
+    public readonly classId: string | null = null,
   ) {}
 }

@@ -4,6 +4,7 @@ import { NotFoundException } from '@nestjs/common';
 import type { StudentRepository } from '../../domain/repositories/student.repository.js';
 
 import { DeleteStudentUseCase } from './delete-student.use-case.js';
+import { Student } from '../../domain/entities/student.entity.js';
 
 describe('DeleteStudentUseCase', () => {
   let useCase: DeleteStudentUseCase;
@@ -14,6 +15,7 @@ describe('DeleteStudentUseCase', () => {
       save: jest.fn(),
       findById: jest.fn(),
       findAll: jest.fn(),
+      findByClassId: jest.fn<() => Promise<Student[]>>().mockResolvedValue([]),
       update: jest.fn(),
       deleteById: jest.fn(),
     };

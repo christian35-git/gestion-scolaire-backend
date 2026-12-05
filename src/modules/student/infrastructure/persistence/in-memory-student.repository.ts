@@ -21,6 +21,12 @@ export class InMemoryStudentRepository implements StudentRepository {
     return Array.from(this.students.values());
   }
 
+  async findByClassId(classId: string): Promise<Student[]> {
+    return Array.from(this.students.values()).filter(
+      (student) => student.classId === classId,
+    );
+  }
+
   async update(student: Student): Promise<Student | null> {
     if (!this.students.has(student.id)) {
       return null;

@@ -50,5 +50,6 @@ import { ClassController } from './presentation/controllers/class.controller.js'
       inject: [CLASS_REPOSITORY],
     },
   ],
+  exports: [CLASS_REPOSITORY],
 })
 export class ClassModule {}
