@@ -1,6 +1,6 @@
 
-import { Student } from '../../domain/entities/student.entity';
-import { StudentRepository } from '../../domain/repositories/student.repository';
+import { Student } from '../../domain/entities/student.entity.js';
+import { StudentRepository } from '../../domain/repositories/student.repository.js';
 
 export class GetAllStudentsUseCase {
   constructor(

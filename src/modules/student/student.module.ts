@@ -1,15 +1,15 @@
 import { Module } from '@nestjs/common';
 
-import { CreateStudentUseCase } from './application/use-cases/create-student.use-case';
-import { GetAllStudentsUseCase } from './application/use-cases/get-all-students.use-case';
-import { GetStudentByIdUseCase } from './application/use-cases/get-student-by-id.use-case';
-import { UpdateStudentUseCase } from './application/use-cases/update-student.use-case';
-import { DeleteStudentUseCase } from './application/use-cases/delete-student.use-case';
+import { CreateStudentUseCase } from './application/use-cases/create-student.use-case.js';
+import { GetAllStudentsUseCase } from './application/use-cases/get-all-students.use-case.js';
+import { GetStudentByIdUseCase } from './application/use-cases/get-student-by-id.use-case.js';
+import { UpdateStudentUseCase } from './application/use-cases/update-student.use-case.js';
+import { DeleteStudentUseCase } from './application/use-cases/delete-student.use-case.js';
 
-import { STUDENT_REPOSITORY } from './domain/repositories/student-repository.token';
-import type { StudentRepository } from './domain/repositories/student.repository';
-import { InMemoryStudentRepository } from './infrastructure/persistence/in-memory-student.repository';
-import { StudentController } from './presentation/controllers/student.controller';
+import { STUDENT_REPOSITORY } from './domain/repositories/student-repository.token.js';
+import type { StudentRepository } from './domain/repositories/student.repository.js';
+import { PrismaStudentRepository } from './infrastructure/persistence/prisma-student.repository.js';
+import { StudentController } from './presentation/controllers/student.controller.js';
 
 
 @Module({
@@ -17,7 +17,7 @@ import { StudentController } from './presentation/controllers/student.controller
   providers: [
     {
       provide: STUDENT_REPOSITORY,
-      useClass: InMemoryStudentRepository,
+      useClass: PrismaStudentRepository,
     },
     {
       provide: CreateStudentUseCase,

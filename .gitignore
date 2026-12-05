@@ -17,3 +17,6 @@ coverage/
 
 # TypeScript cache
 *.tsbuildinfo
+
+/generated/
+/src/generated/
