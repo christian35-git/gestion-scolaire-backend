@@ -5,7 +5,7 @@
 
 generator client {
   provider = "prisma-client"
-  output = "../src/generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -19,5 +19,21 @@ model Student {
   email     String   @unique
   createdAt DateTime @default(now())
 
+  classId String? @db.Uuid
+  class   Class?  @relation(fields: [classId], references: [id], onDelete: SetNull)
+
   @@map("students")
+}
+
+model Class {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String
+  level      String
+  schoolYear String
+  createdAt  DateTime @default(now())
+
+  students Student[]
+
+  @@unique([name, schoolYear])
+  @@map("classes")
 }

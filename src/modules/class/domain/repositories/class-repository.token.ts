@@ -1,0 +1,2 @@
+
+export const CLASS_REPOSITORY = Symbol('CLASS_REPOSITORY');
